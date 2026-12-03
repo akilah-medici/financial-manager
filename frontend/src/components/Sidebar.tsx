@@ -1,0 +1,4 @@
+export type Page = 'dashboard' | 'expense' | 'income'
+export default function Sidebar({page,onChange}:{page:Page;onChange:(page:Page)=>void}) {
+ return <aside className="sidebar"><a className="brand" href="#dashboard"><span className="brand-icon">f.</span> finanças<span className="brand-dot">.</span></a><div className="workspace"><span className="avatar">P</span><div>Meu espaço<small>Finanças pessoais</small></div></div><span className="nav-label">PRINCIPAL</span><nav>{([['dashboard','◫','Dashboard'],['expense','↗','Gastos'],['income','↙','Ganhos']] as const).map(([key,icon,label])=><a key={key} href={`#${key}`} onClick={()=>onChange(key)} className={page===key?'active':''}><span>{icon}</span>{label}{page===key&&<i/>}</a>)}</nav><div className="sidebar-bottom"><span className="save-dot"/> Salvo neste navegador<small>Seu dinheiro, com mais clareza.</small></div></aside>
+}
